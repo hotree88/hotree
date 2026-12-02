@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>南科套房｜台南南科生活圈租屋資訊</title>
+    <meta
+      name="description"
+      content="南科套房提供台南南科生活圈租屋資訊，協助尋找適合的居住空間。"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body class="home-page">
+    <!-- 共用頁首：四個頁面使用相同的品牌導覽結構。 -->
+    <header>
+      <a href="index.html" aria-label="南科套房首頁">
+        <img
+          src="images/logo.png"
+          alt="南科套房品牌 LOGO"
+          width="100"
+          height="100"
+        />
+        <span>南科套房</span>
+      </a>
+
+      <nav aria-label="主要導覽">
+        <ul>
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="#available-rental">出租房源</a></li>
+          <li><a href="life-area.html">南科生活圈</a></li>
+          <li><a href="about.html">關於我們</a></li>
+          <li>
+            <a
+              href="https://line.me/ti/p/4uHP683gZV"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LINE 聯絡</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <h2 id="hero-title">在南科，找到舒適的家。</h2>
+            <p>讓每一天的生活，都有安心的歸屬。</p>
+            <p>提供台南南科生活圈租屋資訊，協助尋找適合的居住空間。</p>
+            <p>
+              <a href="#available-rental">探索出租房源</a>
+              <a
+                href="https://line.me/ti/p/4uHP683gZV"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LINE 聯絡</a
+              >
+            </p>
+          </div>
+          <figure>
+            <img
+              src="images/hero.jpg"
+              alt="南科套房品牌主視覺圖片"
+              width="1200"
+              height="630"
+            />
+            <figcaption>南科套房，舒適與生活便利的租屋選擇。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 可出租房源區是首頁核心區塊。 -->
+      <section id="available-rental" aria-labelledby="available-rental-title">
+        <h2 id="available-rental-title">可出租房源</h2>
+
+        <!-- 提供區域、房型、租金篩選與排序。 -->
+        <form action="#" method="get">
+          <p>
+            <label for="area-filter">區域篩選</label>
+            <select id="area-filter" name="area">
+              <option value="">全部區域</option>
+              <option value="善化區">善化區</option>
+              <option value="新市區">新市區</option>
+              <option value="安定區">安定區</option>
+              <option value="other">其他南科生活圈區域</option>
+            </select>
+          </p>
+          <p>
+            <label for="room-type">房型篩選</label>
+            <select id="room-type" name="roomType">
+              <option value="">全部房型</option>
+              <!-- 房型名稱由未來房源資料提供。 -->
+            </select>
+          </p>
+          <p>
+            <label for="minimum-rent">最低租金</label>
+            <input
+              id="minimum-rent"
+              name="minimumRent"
+              type="number"
+              min="0"
+              inputmode="numeric"
+              placeholder="最低租金"
+            />
+          </p>
+          <p>
+            <label for="maximum-rent">最高租金</label>
+            <input
+              id="maximum-rent"
+              name="maximumRent"
+              type="number"
+              min="0"
+              inputmode="numeric"
+              placeholder="最高租金"
+            />
+          </p>
+          <p>
+            <label for="sort-rental">房源排序</label>
+            <select id="sort-rental" name="sort">
+              <option value="recommended">推薦排序</option>
+              <option value="rent-asc">租金由低到高</option>
+              <option value="rent-desc">租金由高到低</option>
+            </select>
+          </p>
+          <p>
+            <button type="submit">搜尋房源</button>
+            <button type="reset">清除條件</button>
+          </p>
+        </form>
+
+        <!-- 房源卡片只顯示出租狀態為「可出租」的資料。 -->
+        <div aria-label="可出租房源列表">
+          <article>
+            <figure>
+              <img
+                src="images/default-room.jpg"
+                alt="房源預設照片；資料載入後將顯示實際照片"
+                width="640"
+                height="480"
+              />
+              <figcaption>房源預設照片</figcaption>
+            </figure>
+            <h3>房源標題：資料載入後顯示</h3>
+            <dl>
+              <dt>縣市</dt>
+              <dd>台南市</dd>
+              <dt>區域</dt>
+              <dd>資料載入後顯示</dd>
+              <dt>房型</dt>
+              <dd>資料載入後顯示</dd>
+              <dt>樓層</dt>
+              <dd>資料載入後顯示</dd>
+              <dt>坪數</dt>
+              <dd>資料載入後顯示</dd>
+              <dt>月租金</dt>
+              <dd>資料載入後顯示</dd>
+              <dt>出租狀態</dt>
+              <dd>可出租</dd>
+            </dl>
+            <a href="room.html">查看詳細資料</a>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="line-reservation-title">
+        <h2 id="line-reservation-title">LINE 預約看房</h2>
+        <p>透過 LINE 電話 0968-963073 與南科套房聯絡，詢問房源與看房安排。</p>
+        <p>加 Line後請告訴我們公司寶號、需求日期、需求其它項目。</p>
+        <a
+          href="https://line.me/ti/p/4uHP683gZV"
+          target="_blank"
+          rel="noopener noreferrer"
+          >前往 LINE 預約看房</a
+        >
+      </section>
+    </main>
+
+    <!-- 共用頁尾：四個頁面使用相同結構。 -->
+    <footer>
+      <section aria-labelledby="footer-brand-title">
+        <h2 id="footer-brand-title">南科套房</h2>
+        <p>台南南科生活圈租屋資訊服務。</p>
+      </section>
+      <nav aria-label="頁尾網站導覽">
+        <h2>網站導覽</h2>
+        <ul>
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="#available-rental">出租房源</a></li>
+          <li><a href="life-area.html">南科生活圈</a></li>
+          <li><a href="about.html">關於我們</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="footer-area-title">
+        <h2 id="footer-area-title">服務區域</h2>
+        <ul>
+          <li>台南市善化區</li>
+          <li>台南市新市區</li>
+          <li>台南市安定區</li>
+          <li>其他台南南科生活圈區域</li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-line-title">
+        <h2 id="footer-line-title">LINE 聯絡</h2>
+        <a
+          href="https://line.me/ti/p/4uHP683gZV"
+          target="_blank"
+          rel="noopener noreferrer"
+          >聯絡南科套房</a
+        >
+        <p>加入 LINE 後，請告訴我們公司寶號、需求日期及其他需求項目。</p>
+      </section>
+      <p><small>&copy; 2026 南科套房。版權所有。</small></p>
+    </footer>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>
