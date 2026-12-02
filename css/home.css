@@ -1,0 +1,275 @@
+/* 首頁專屬樣式：主視覺、房源與 LINE 聯絡區塊。 */
+
+body.home-page > header {
+  position: sticky;
+  top: 0;
+}
+
+.home-hero {
+  background: linear-gradient(135deg, var(--cream), var(--light-green));
+}
+
+.home-hero .hero-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.home-hero .hero-copy,
+.home-hero figure {
+  width: 100%;
+  text-align: center;
+}
+
+.home-hero figure {
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-hero figure img {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+}
+
+.home-hero figcaption {
+  padding: 0.75rem;
+  background: var(--card-white);
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.home-hero h1 {
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.home-hero .hero-copy > p:nth-of-type(2) {
+  color: var(--secondary-text);
+}
+
+.home-hero .hero-copy > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.home-hero .hero-copy > p:last-child a {
+  margin-top: 0;
+}
+
+.home-hero .hero-copy > p:last-child a:last-child {
+  border-color: var(--sky-blue);
+  background: var(--sky-blue);
+  color: var(--dark-green);
+}
+
+#available-rental {
+  background: var(--card-white);
+}
+
+#available-rental form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: var(--container-width);
+  margin: 1.5rem auto;
+  padding: 1rem;
+  background: var(--light-green);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-medium);
+}
+
+#available-rental form p {
+  margin: 0;
+}
+
+#available-rental form p:last-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+#available-rental form button {
+  width: 100%;
+}
+
+#available-rental > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+#available-rental > div > article {
+  overflow: hidden;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+#available-rental > div > article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(52, 72, 63, 0.12);
+}
+
+#available-rental > div > article > p {
+  margin: 0;
+  padding: 0.65rem 1rem;
+  background: var(--cream);
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+}
+
+#available-rental > div > article > a.room-photo-link {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+#available-rental > div > article > a.room-photo-link:hover {
+  transform: none;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+#available-rental figure {
+  overflow: hidden;
+}
+
+#available-rental figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+#available-rental figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+#available-rental h3,
+#available-rental dl,
+#available-rental article > a {
+  margin-right: 1rem;
+  margin-left: 1rem;
+}
+
+#available-rental h3 {
+  margin-top: 1rem;
+  min-height: 3.35rem;
+}
+
+#available-rental dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+#available-rental dt,
+#available-rental dd {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+#available-rental dt {
+  grid-column: 1;
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+}
+
+#available-rental dd {
+  grid-column: 2;
+  font-weight: 700;
+  text-align: right;
+}
+
+#available-rental dl dt:nth-of-type(7),
+#available-rental dl dd:nth-of-type(7) {
+  color: var(--grass-green);
+  border-bottom: 0;
+  font-weight: 800;
+}
+
+#available-rental article > a {
+  width: calc(100% - 2rem);
+  margin-bottom: 1rem;
+}
+
+section[aria-labelledby="line-reservation-title"] {
+  background: var(--light-green);
+  text-align: center;
+}
+
+section[aria-labelledby="line-reservation-title"] a {
+  background: var(--grass-green);
+  border-color: var(--grass-green);
+}
+
+@media (min-width: 576px) {
+  #available-rental form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #available-rental form p:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #available-rental > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .home-hero .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+
+  .home-hero .hero-copy,
+  .home-hero figure {
+    width: 100%;
+    justify-self: center;
+  }
+
+  .home-hero .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .home-hero figure {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 992px) {
+  #available-rental form {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  #available-rental form p:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #available-rental > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

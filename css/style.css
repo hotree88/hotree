@@ -1,0 +1,388 @@
+/* 南科套房全站共用樣式：色彩、基礎版面、導覽列、頁尾與按鈕。 */
+
+:root {
+  --sky-blue: #78b9d5;
+  --grass-green: #4e9874;
+  --light-green: #e5f0e7;
+  --cream: #faf8f1;
+  --warm-yellow: #e9be68;
+  --dark-green: #34483f;
+  --secondary-text: #718078;
+  --card-white: #ffffff;
+  --border-color: #dfe8e2;
+  --shadow-soft: 0 8px 24px rgba(52, 72, 63, 0.08);
+  --radius-small: 6px;
+  --radius-medium: 8px;
+  --container-width: 1200px;
+}
+
+/* Reset：先統一瀏覽器預設的盒模型與間距。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: clip;
+  background: var(--cream);
+  color: var(--dark-green);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+figure,
+p,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.65rem, 5vw, 2.25rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p + p {
+  margin-top: 0.75rem;
+}
+
+address {
+  font-style: normal;
+}
+
+code {
+  overflow-wrap: anywhere;
+  color: var(--dark-green);
+}
+
+/* Header 與 Navigation：品牌連結及導覽項目保持可讀。 */
+body > header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 16px rgba(52, 72, 63, 0.05);
+}
+
+body > header > a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.65rem;
+  color: var(--dark-green);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body > header > a img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+body > header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+}
+
+body > header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-small);
+  color: var(--dark-green);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+body > header nav a:hover {
+  background: var(--light-green);
+  color: var(--grass-green);
+}
+
+body > header nav li:last-child a {
+  background: var(--grass-green);
+  color: var(--card-white);
+}
+
+body > header nav a:focus-visible,
+main a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--warm-yellow);
+  outline-offset: 3px;
+}
+
+/* 主內容與區塊：手機版先以單欄排版，再由 media query 放大。 */
+main {
+  display: block;
+  width: 100%;
+}
+
+main > section,
+main > aside {
+  width: 100%;
+  padding: 3rem 1rem;
+}
+
+main > section > *:not(figure),
+main > aside > * {
+  max-width: var(--container-width);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+main > section > figure {
+  max-width: var(--container-width);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* 共用卡片與連結按鈕。 */
+article,
+#available-rental > div > article,
+main > aside {
+  background: var(--card-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-soft);
+}
+
+main a,
+main button {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+main section > p > a,
+main aside p a,
+main article > a,
+main section > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--grass-green);
+  border-radius: var(--radius-small);
+  background: var(--grass-green);
+  color: var(--card-white);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+main section > p > a:hover,
+main aside p a:hover,
+main article > a:hover,
+main section > a:hover {
+  background: var(--dark-green);
+  border-color: var(--dark-green);
+  box-shadow: 0 8px 16px rgba(52, 72, 63, 0.12);
+  transform: translateY(-2px);
+}
+
+button,
+input,
+select {
+  min-height: 48px;
+  border-radius: var(--radius-small);
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  border: 1px solid var(--grass-green);
+  background: var(--grass-green);
+  color: var(--card-white);
+  font-weight: 700;
+}
+
+button[type="reset"] {
+  border: 1px solid var(--border-color);
+  background: var(--card-white);
+  color: var(--dark-green);
+}
+
+button:hover {
+  filter: brightness(0.96);
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  background: var(--card-white);
+  color: var(--dark-green);
+  padding: 0.65rem 0.75rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--dark-green);
+  font-weight: 700;
+}
+
+/* 頁尾：深灰綠與米白文字形成清楚的區隔。 */
+body > footer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 2.5rem 1rem 1.25rem;
+  background: var(--dark-green);
+  color: var(--cream);
+}
+
+body > footer > * {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+body > footer h2 {
+  margin-bottom: 0.75rem;
+  color: var(--cream);
+  font-size: 1.15rem;
+}
+
+body > footer a {
+  color: var(--cream);
+  text-decoration-color: rgba(250, 248, 241, 0.55);
+  text-underline-offset: 4px;
+}
+
+body > footer li + li {
+  margin-top: 0.35rem;
+}
+
+body > footer > p {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(250, 248, 241, 0.18);
+  text-align: center;
+}
+
+/* 平板以上微調導覽與頁尾欄位。 */
+@media (min-width: 576px) {
+  body > header,
+  main > section,
+  main > aside,
+  body > footer {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  body > footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body > footer > p {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 992px) {
+  body > header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    max-height: none;
+    padding: 0.5rem max(1.5rem, calc((100% - var(--container-width)) / 2));
+  }
+
+  body > header > a img {
+    width: 64px;
+    height: 64px;
+  }
+
+  body > header nav ul {
+    flex-wrap: nowrap;
+  }
+
+  body > header nav a {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+
+  main > section,
+  main > aside {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  body > footer {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    padding: 3rem max(1.5rem, calc((100% - var(--container-width)) / 2)) 1.25rem;
+  }
+}
+
+/* 使用者要求減少動態效果時，移除轉場與平滑捲動。 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}

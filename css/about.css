@@ -1,0 +1,136 @@
+/* 關於我們頁專屬樣式：品牌主視覺、理念、服務與聯絡資訊。 */
+
+section[aria-labelledby="about-hero-title"] {
+  display: grid;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, var(--cream), var(--light-green));
+}
+
+section[aria-labelledby="about-hero-title"] figure {
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-soft);
+}
+
+section[aria-labelledby="about-hero-title"] img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+section[aria-labelledby="about-hero-title"] figcaption {
+  padding: 0.65rem;
+  background: var(--card-white);
+  color: var(--secondary-text);
+  text-align: center;
+}
+
+section[aria-labelledby="about-brand-title"] {
+  background: var(--card-white);
+}
+
+section[aria-labelledby="about-values-title"] {
+  display: grid;
+  gap: 1rem;
+  background: var(--cream);
+}
+
+section[aria-labelledby="about-values-title"] article {
+  padding: 1.25rem;
+}
+
+section[aria-labelledby="about-values-title"] article h3 {
+  color: var(--grass-green);
+}
+
+section[aria-labelledby="service-feature-title"] {
+  display: grid;
+  gap: 1rem;
+  background: var(--light-green);
+}
+
+section[aria-labelledby="service-feature-title"] article {
+  padding: 1.25rem;
+}
+
+section[aria-labelledby="display-principle-title"] {
+  background: var(--card-white);
+}
+
+section[aria-labelledby="display-principle-title"] ul {
+  max-width: var(--container-width);
+  margin: 1rem auto 0;
+}
+
+section[aria-labelledby="display-principle-title"] li {
+  position: relative;
+  padding: 0.75rem 0.75rem 0.75rem 2.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+section[aria-labelledby="display-principle-title"] li::before {
+  content: "✓";
+  position: absolute;
+  left: 0.25rem;
+  color: var(--grass-green);
+  font-weight: 800;
+}
+
+section[aria-labelledby="about-area-title"] {
+  background: var(--cream);
+}
+
+section[aria-labelledby="about-area-title"] ul {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--container-width);
+  margin: 1rem auto;
+}
+
+section[aria-labelledby="about-area-title"] li {
+  padding: 1rem;
+  background: var(--card-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-small);
+  text-align: center;
+}
+
+section[aria-labelledby="about-line-title"] {
+  background: var(--light-green);
+  text-align: center;
+}
+
+@media (min-width: 576px) {
+  section[aria-labelledby="about-values-title"],
+  section[aria-labelledby="service-feature-title"],
+  section[aria-labelledby="about-area-title"] ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  section[aria-labelledby="about-values-title"] h2,
+  section[aria-labelledby="service-feature-title"] h2,
+  section[aria-labelledby="about-area-title"] h2,
+  section[aria-labelledby="about-area-title"] p {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 992px) {
+  section[aria-labelledby="about-hero-title"] {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+
+  section[aria-labelledby="about-hero-title"] figure {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+
+  section[aria-labelledby="about-values-title"],
+  section[aria-labelledby="service-feature-title"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  section[aria-labelledby="about-area-title"] ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
