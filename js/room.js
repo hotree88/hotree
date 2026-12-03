@@ -59,6 +59,13 @@
     const photoSection = document.querySelector(
       "section[aria-labelledby='room-photo-title']",
     );
+    const roomIdElement = photoSection.querySelector(".room-id");
+    const roomId = api.getRoomValue(room, "房源編號");
+    if (roomId) {
+      roomIdElement.textContent = String(roomId);
+      roomIdElement.hidden = false;
+    }
+
     const mainFigure = photoSection.querySelector(":scope > figure");
     const mainImage = mainFigure.querySelector("img");
 
@@ -140,14 +147,6 @@
       .filter(Boolean);
 
     description.replaceChildren();
-    const roomId = api.getRoomValue(room, "房源編號");
-    if (roomId) {
-      const roomIdParagraph = document.createElement("p");
-      roomIdParagraph.className = "room-id";
-      roomIdParagraph.textContent = "房源編號：" + roomId;
-      description.appendChild(roomIdParagraph);
-    }
-
     if (paragraphs.length === 0) {
       const paragraph = document.createElement("p");
       paragraph.textContent = "目前沒有房源說明。";

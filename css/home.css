@@ -9,6 +9,11 @@ body.home-page > header {
   background: linear-gradient(135deg, var(--cream), var(--light-green));
 }
 
+.home-hero h2 {
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
 .home-hero .hero-layout {
   display: flex;
   flex-direction: column;
@@ -39,11 +44,6 @@ body.home-page > header {
   background: var(--card-white);
   color: var(--secondary-text);
   font-size: 0.875rem;
-  text-align: center;
-}
-
-.home-hero h1 {
-  margin-bottom: 0.75rem;
   text-align: center;
 }
 
@@ -237,6 +237,11 @@ section[aria-labelledby="line-reservation-title"] a {
 }
 
 @media (min-width: 768px) {
+  .home-hero {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
   .home-hero .hero-layout {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -247,6 +252,17 @@ section[aria-labelledby="line-reservation-title"] a {
   .home-hero figure {
     width: 100%;
     justify-self: center;
+  }
+
+  .home-hero figure {
+    position: relative;
+  }
+
+  .home-hero figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
   }
 
   .home-hero .hero-copy {

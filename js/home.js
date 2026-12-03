@@ -45,9 +45,6 @@
     caption.textContent = displayValue(api.getRoomValue(room, "房源標題"));
     photoFigure.append(photo, caption);
 
-    const roomNumber = document.createElement("p");
-    roomNumber.textContent = "房源編號：" + displayValue(roomId);
-
     const photoLink = document.createElement("a");
     photoLink.className = "room-photo-link";
     photoLink.href = detailUrl;
@@ -56,6 +53,9 @@
       "查看" + displayValue(api.getRoomValue(room, "房源標題")) + "詳細資料",
     );
     photoLink.appendChild(photoFigure);
+
+    const roomNumber = document.createElement("p");
+    roomNumber.textContent = "房源編號：" + displayValue(roomId);
 
     const title = document.createElement("h3");
     title.textContent = displayValue(api.getRoomValue(room, "房源標題"));

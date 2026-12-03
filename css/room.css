@@ -33,6 +33,22 @@ section.room-gallery > figure {
   box-shadow: var(--shadow-soft);
 }
 
+section.room-gallery > .room-gallery-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+  grid-column: 1 / -1;
+}
+
+section.room-gallery > .room-gallery-heading h2 {
+  margin-bottom: 0;
+}
+
+section.room-gallery > .room-gallery-heading > .room-id {
+  text-align: left;
+}
+
 section.room-gallery > figure img {
   display: block;
   width: 100%;
@@ -125,11 +141,14 @@ section[aria-labelledby="line-reservation-title"] {
     padding-bottom: 2rem;
   }
 
-  section.room-gallery h2 {
-    grid-column: 1 / -1;
+  section.room-gallery > figure {
+    grid-column: 1;
+    grid-row: 2 / span 2;
   }
 
   section.room-gallery ul {
+    grid-column: 2;
+    grid-row: 3;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: 0;
   }
