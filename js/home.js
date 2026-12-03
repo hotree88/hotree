@@ -62,28 +62,29 @@
 
     const details = document.createElement("dl");
     const fields = [
-      ["縣市", "縣市"],
-      ["區域", "區域"],
-      ["房型", "房型"],
-      ["樓層", "樓層"],
-      ["坪數", "坪數"],
-      ["月租金", "月租金"],
-      ["出租狀態", "出租狀態"],
+      ["縣市 / 區域", ["縣市", "區域"]],
+      ["房型", ["房型"]],
+      ["樓層 / 坪數", ["樓層", "坪數"]],
+      ["月租金", ["月租金"]],
     ];
 
     fields.forEach(function (field) {
       const dt = document.createElement("dt");
       const dd = document.createElement("dd");
       dt.textContent = field[0];
-      let value = api.getRoomValue(room, field[1]);
-      if (field[1] === "月租金" && value !== "") {
-        value = "NT$ " + Number(value).toLocaleString("zh-TW") + " / 月";
-      } else if ((field[1] === "樓層" || field[1] === "坪數") && value !== "") {
-        value = displayValue(value) + (field[1] === "坪數" ? " 坪" : " 樓");
-      } else {
-        value = displayValue(value);
-      }
-      dd.textContent = value;
+      dd.textContent = field[1]
+        .map(function (key) {
+          let value = api.getRoomValue(room, key);
+          if (key === "月租金" && value !== "") {
+            value = "NT$ " + Number(value).toLocaleString("zh-TW") + " / 月";
+          } else if ((key === "樓層" || key === "坪數") && value !== "") {
+            value = displayValue(value) + (key === "坪數" ? " 坪" : " 樓");
+          } else {
+            value = displayValue(value);
+          }
+          return value;
+        })
+        .join(" / ");
       details.append(dt, dd);
     });
 

@@ -1,26 +1,50 @@
 /* 南科生活圈頁專屬樣式：主視覺、區域卡片與房源連結。 */
 
-section[aria-labelledby="life-area-page-title"] {
-  display: grid;
-  gap: 1.25rem;
+body.life-area-page > header {
+  position: sticky;
+  top: 0;
+}
+
+.life-area-hero {
   background: linear-gradient(135deg, var(--cream), var(--light-green));
 }
 
-section[aria-labelledby="life-area-page-title"] figure {
+.life-area-hero .hero-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.life-area-hero .hero-copy,
+.life-area-hero figure {
+  width: 100%;
+  text-align: center;
+}
+
+.life-area-hero h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.65rem, 5vw, 2.25rem);
+  text-align: center;
+}
+
+.life-area-hero figure {
   overflow: hidden;
   border-radius: var(--radius-medium);
   box-shadow: var(--shadow-soft);
 }
 
-section[aria-labelledby="life-area-page-title"] img {
+.life-area-hero img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
 }
 
-section[aria-labelledby="life-area-page-title"] figcaption {
-  padding: 0.65rem;
+.life-area-hero figcaption {
+  padding: 0.75rem;
   background: var(--card-white);
   color: var(--secondary-text);
+  font-size: 0.875rem;
   text-align: center;
 }
 
@@ -28,61 +52,72 @@ section[aria-labelledby="life-area-overview-title"] {
   background: var(--card-white);
 }
 
-section[aria-label="生活圈區域介紹"] {
+.life-area-gallery {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  background: var(--light-green);
+  margin-top: 1.5rem;
 }
 
-section[aria-label="生活圈區域介紹"] article {
-  padding: 1.25rem;
+.life-area-gallery figure {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-medium);
+  background: var(--card-white);
+  box-shadow: var(--shadow-soft);
 }
 
-section[aria-label="生活圈區域介紹"] article h2 {
-  color: var(--grass-green);
-  font-size: 1.5rem;
+.life-area-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
-section[aria-label="生活圈區域介紹"] article p {
+.life-area-gallery figcaption {
+  padding: 0.65rem;
   color: var(--secondary-text);
-}
-
-section[aria-label="生活圈區域介紹"] article p:last-child {
-  margin-top: 1rem;
-}
-
-main > aside[aria-labelledby="rental-link-title"] {
-  max-width: none;
-  padding: 2rem 1rem;
-  background: var(--warm-yellow);
-  border: 0;
-  box-shadow: none;
-  text-align: center;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
 
 section[aria-labelledby="life-area-line-title"] {
-  background: var(--card-white);
+  background: var(--light-green);
   text-align: center;
 }
 
-@media (min-width: 576px) {
-  section[aria-label="生活圈區域介紹"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 768px) {
+  .life-area-hero {
+    padding-top: 0;
+    padding-bottom: 0;
   }
-}
 
-@media (min-width: 992px) {
-  section[aria-labelledby="life-area-page-title"] {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  .life-area-hero .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
   }
 
-  section[aria-labelledby="life-area-page-title"] figure {
-    grid-column: 2;
-    grid-row: 1 / span 3;
+  .life-area-hero .hero-copy,
+  .life-area-hero figure {
+    width: 100%;
+    justify-self: center;
   }
 
-  section[aria-label="生活圈區域介紹"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .life-area-hero .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .life-area-hero figure {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .life-area-hero figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
   }
 }

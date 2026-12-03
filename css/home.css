@@ -200,13 +200,6 @@ body.home-page > header {
   text-align: right;
 }
 
-#available-rental dl dt:nth-of-type(7),
-#available-rental dl dd:nth-of-type(7) {
-  color: var(--grass-green);
-  border-bottom: 0;
-  font-weight: 800;
-}
-
 #available-rental article > a {
   width: calc(100% - 2rem);
   margin-bottom: 1rem;
