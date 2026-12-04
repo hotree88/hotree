@@ -38,7 +38,11 @@ section.room-gallery > .room-gallery-heading {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5em;
+  width: 100%;
+  margin: 0;
   grid-column: 1 / -1;
+  justify-self: start;
+  text-align: left;
 }
 
 section.room-gallery > .room-gallery-heading h2 {
@@ -143,12 +147,13 @@ section[aria-labelledby="line-reservation-title"] {
 
   section.room-gallery > figure {
     grid-column: 1;
-    grid-row: 2 / span 2;
+    grid-row: 2;
   }
 
   section.room-gallery ul {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 2;
+    align-self: start;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: 0;
   }

@@ -1,51 +1,8 @@
-/* 南科生活圈頁專屬樣式：主視覺、區域卡片與房源連結。 */
+/* 南科生活圈頁專屬樣式：區域篩選、照片圖庫與照片瀏覽器。 */
 
 body.life-area-page > header {
   position: sticky;
   top: 0;
-}
-
-.life-area-hero {
-  background: linear-gradient(135deg, var(--cream), var(--light-green));
-}
-
-.life-area-hero .hero-layout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  width: 100%;
-}
-
-.life-area-hero .hero-copy,
-.life-area-hero figure {
-  width: 100%;
-  text-align: center;
-}
-
-.life-area-hero h1 {
-  margin-bottom: 0.75rem;
-  font-size: clamp(1.65rem, 5vw, 2.25rem);
-  text-align: center;
-}
-
-.life-area-hero figure {
-  overflow: hidden;
-  border-radius: var(--radius-medium);
-  box-shadow: var(--shadow-soft);
-}
-
-.life-area-hero img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-}
-
-.life-area-hero figcaption {
-  padding: 0.75rem;
-  background: var(--card-white);
-  color: var(--secondary-text);
-  font-size: 0.875rem;
-  text-align: center;
 }
 
 section[aria-labelledby="life-area-overview-title"] {
@@ -67,10 +24,53 @@ section[aria-labelledby="life-area-overview-title"] {
   box-shadow: var(--shadow-soft);
 }
 
-.life-area-gallery img {
+.life-area-photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.life-area-photo:focus-visible,
+.life-area-filters button:focus-visible,
+.life-area-modal button:focus-visible {
+  outline: 3px solid var(--grass-green);
+  outline-offset: 3px;
+}
+
+.life-area-photo img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.life-area-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.life-area-filters button,
+.life-area-modal-toggle {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--grass-green);
+  border-radius: 999px;
+  background: var(--card-white);
+  color: var(--grass-green);
+  cursor: pointer;
+}
+
+.life-area-filters button[aria-pressed="true"],
+.life-area-modal-toggle {
+  background: var(--grass-green);
+  color: var(--card-white);
+}
+
+.life-area-result-count {
+  color: var(--secondary-text);
 }
 
 .life-area-gallery figcaption {
@@ -80,44 +80,90 @@ section[aria-labelledby="life-area-overview-title"] {
   overflow-wrap: anywhere;
 }
 
+.life-area-modal {
+  position: fixed;
+  width: min(92vw, 1000px);
+  max-width: none;
+  max-height: 92vh;
+  padding: 3.5rem 3.5rem 1rem;
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: var(--card-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.life-area-modal::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+.life-area-modal figure {
+  margin: 0;
+  text-align: center;
+}
+
+.life-area-modal-image {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.life-area-modal-caption {
+  padding-top: 0.75rem;
+  color: var(--secondary-text);
+  overflow-wrap: anywhere;
+}
+
+.life-area-modal button {
+  cursor: pointer;
+}
+
+.life-area-modal-close,
+.life-area-modal-previous,
+.life-area-modal-next {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: var(--dark-green);
+  font-size: 2rem;
+}
+
+.life-area-modal-close {
+  top: 0.5rem;
+  right: 1rem;
+}
+
+.life-area-modal-previous,
+.life-area-modal-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.life-area-modal-previous {
+  left: 0.75rem;
+}
+
+.life-area-modal-next {
+  right: 0.75rem;
+}
+
+.life-area-modal-toggle {
+  display: block;
+  margin: 0.75rem auto 0;
+}
+
 section[aria-labelledby="life-area-line-title"] {
   background: var(--light-green);
   text-align: center;
 }
 
-@media (min-width: 768px) {
-  .life-area-hero {
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  .life-area-hero .hero-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: center;
-  }
-
-  .life-area-hero .hero-copy,
-  .life-area-hero figure {
-    width: 100%;
-    justify-self: center;
-  }
-
-  .life-area-hero .hero-copy {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .life-area-hero figure {
-    position: relative;
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .life-area-hero figcaption {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
+@media (max-width: 480px) {
+  .life-area-modal {
+    width: 100vw;
+    max-height: 100vh;
+    padding: 3.5rem 2.5rem 1rem;
+    border-radius: 0;
   }
 }
+

@@ -40,174 +40,113 @@
     </header>
 
     <main>
-      <section
-        class="life-area-hero"
-        aria-labelledby="life-area-page-title"
-      >
-        <div class="hero-layout">
-          <div class="hero-copy">
-            <h1 id="life-area-page-title">南科生活圈</h1>
-            <p>探索台南南科生活圈中的善化、新市、安定及其他周邊租屋資訊。</p>
-          </div>
-          <figure>
-            <img
-              src="images/hero.jpg"
-              alt="南科生活圈主視覺圖片"
-              width="1200"
-              height="630"
-            />
-            <figcaption>南科生活圈介紹</figcaption>
-          </figure>
-        </div>
-      </section>
-
       <section aria-labelledby="life-area-overview-title">
         <h2 id="life-area-overview-title">南科生活圈整體介紹</h2>
         <p>
           南科套房整理南科周邊生活圈租屋資訊，協助訪客依照居住需求瀏覽各區域房源。
         </p>
+        <nav class="life-area-filters" aria-label="生活圈區域篩選">
+          <button type="button" data-area-filter="台南善化新市LM" aria-pressed="true">
+            台南善化新市LM
+          </button>
+        </nav>
+        <p class="life-area-result-count" aria-live="polite"></p>
         <div class="life-area-gallery" aria-label="南科生活圈照片">
           <figure>
-            <img
-              src="images/life-area/W創世紀前西拉雅大道與陽光南一路上的佑宇咖啡.JPEG"
-              alt="W創世紀前西拉雅大道與陽光南一路上的佑宇咖啡"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
-            <figcaption>W創世紀前西拉雅大道與陽光南一路上的佑宇咖啡</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="images/life-area/台南LM陽光南一路中央公園入口1.JPEG"
-              alt="台南LM陽光南一路中央公園入口1"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：台南LM陽光南一路中央公園入口1" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/台南LM陽光南一路中央公園入口1.JPEG" alt="台南LM陽光南一路中央公園入口1" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>台南LM陽光南一路中央公園入口1</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/台南LM陽光南一路中央公園入口2.JPEG"
-              alt="台南LM陽光南一路中央公園入口2"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：台南LM陽光南一路中央公園入口2" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/台南LM陽光南一路中央公園入口2.JPEG" alt="台南LM陽光南一路中央公園入口2" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>台南LM陽光南一路中央公園入口2</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/西拉雅大道旁，南科名門、W創世紀.JPEG"
-              alt="西拉雅大道旁，南科名門、W創世紀"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：西拉雅大道旁，南科名門、W創世紀" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/西拉雅大道旁，南科名門、W創世紀.JPEG" alt="西拉雅大道旁，南科名門、W創世紀" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>西拉雅大道旁，南科名門、W創世紀</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/南科車站火車站後站.JPEG"
-              alt="南科車站火車站後站"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：西拉雅大道與陽光南一路上的佑宇咖啡" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/西拉雅大道與陽光南一路上的佑宇咖啡.JPEG" alt="西拉雅大道與陽光南一路上的佑宇咖啡" width="800" height="600" loading="lazy" />
+            </button>
+            <figcaption>西拉雅大道與陽光南一路上的佑宇咖啡</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="life-area-photo" aria-label="放大檢視：南科車站火車站後站" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/南科車站火車站後站.JPEG" alt="南科車站火車站後站" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>南科車站火車站後站</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/南科車站後站公滯11滯洪池，草地旁建置南科全民運動館、寵物友善公園、兒童遊憩公園.JPEG"
-              alt="南科車站後站公滯11滯洪池，草地旁建置南科全民運動館、寵物友善公園、兒童遊憩公園"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：南科車站後站公滯11滯洪池，草地旁建置南科全民運動館、寵物友善公園、兒童遊憩公園" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/南科車站後站公滯11滯洪池，草地旁建置南科全民運動館、寵物友善公園、兒童遊憩公園.JPEG" alt="南科車站後站公滯11滯洪池，草地旁建置南科全民運動館、寵物友善公園、兒童遊憩公園" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>南科車站後站公滯11滯洪池，草地旁建置南科全民運動館、寵物友善公園、兒童遊憩公園</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/善新立體停車場 YouBike LM陽光電城停車場入口.JPEG"
-              alt="善新立體停車場 YouBike LM陽光電城停車場入口"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：善新立體停車場 YouBike LM陽光電城停車場入口" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/善新立體停車場 YouBike LM陽光電城停車場入口.JPEG" alt="善新立體停車場 YouBike LM陽光電城停車場入口" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>善新立體停車場 YouBike LM陽光電城停車場入口</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/善新立體停車場 YouBike LM陽光電城停車場出口.JPEG"
-              alt="善新立體停車場 YouBike LM陽光電城停車場出口"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：善新立體停車場 YouBike LM陽光電城停車場出口" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/善新立體停車場 YouBike LM陽光電城停車場出口.JPEG" alt="善新立體停車場 YouBike LM陽光電城停車場出口" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>善新立體停車場 YouBike LM陽光電城停車場出口</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/善新立體停車場 YouBike LM陽光電城停車場面向龍目井路.JPEG"
-              alt="善新立體停車場 YouBike LM陽光電城停車場面向龍目井路"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：善新立體停車場 YouBike LM陽光電城停車場面向龍目井路" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/善新立體停車場 YouBike LM陽光電城停車場面向龍目井路.JPEG" alt="善新立體停車場 YouBike LM陽光電城停車場面向龍目井路" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>善新立體停車場 YouBike LM陽光電城停車場面向龍目井路</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/善新立體停車場對面陽光樹社區蝦皮店到店.JPEG"
-              alt="善新立體停車場對面陽光樹社區蝦皮店到店"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：善新立體停車場對面陽光樹社區蝦皮店到店" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/善新立體停車場對面陽光樹社區蝦皮店到店.JPEG" alt="善新立體停車場對面陽光樹社區蝦皮店到店" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>善新立體停車場對面陽光樹社區蝦皮店到店</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/龍目井路上7-11後巷陽光南一路二巷入口.JPEG"
-              alt="龍目井路上7-11後巷陽光南一路二巷入口"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：龍目井路上7-11後巷陽光南一路二巷入口" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/龍目井路上7-11後巷陽光南一路二巷入口.JPEG" alt="龍目井路上7-11後巷陽光南一路二巷入口" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>龍目井路上7-11後巷陽光南一路二巷入口</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/龍目井路上陽光南一路二巷與LM中央公園入口.JPEG"
-              alt="龍目井路上陽光南一路二巷與LM中央公園入口"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：龍目井路上陽光南一路二巷與LM中央公園入口" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/龍目井路上陽光南一路二巷與LM中央公園入口.JPEG" alt="龍目井路上陽光南一路二巷與LM中央公園入口" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>龍目井路上陽光南一路二巷與LM中央公園入口</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/龍目井路陽光樹社區、拉亞漢堡、藥局、簡餐.JPEG"
-              alt="龍目井路陽光樹社區、拉亞漢堡、藥局、簡餐"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：龍目井路陽光樹社區、拉亞漢堡、藥局、簡餐" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/龍目井路陽光樹社區、拉亞漢堡、藥局、簡餐.JPEG" alt="龍目井路陽光樹社區、拉亞漢堡、藥局、簡餐" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>龍目井路陽光樹社區、拉亞漢堡、藥局、簡餐</figcaption>
           </figure>
           <figure>
-            <img
-              src="images/life-area/龍目井路與陽光南一路上7-11_7-ELEVEN 朝日門市.JPEG"
-              alt="龍目井路與陽光南一路上7-11 7-ELEVEN 朝日門市"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
+            <button type="button" class="life-area-photo" aria-label="放大檢視：龍目井路與陽光南一路上7-11_7-ELEVEN 朝日門市" data-area="台南善化新市LM">
+              <img src="images/life-area/台南善化新市LM/龍目井路與陽光南一路上7-11_7-ELEVEN 朝日門市.JPEG" alt="龍目井路與陽光南一路上7-11 7-ELEVEN 朝日門市" width="800" height="600" loading="lazy" />
+            </button>
             <figcaption>龍目井路與陽光南一路上7-11_7-ELEVEN 朝日門市</figcaption>
           </figure>
         </div>
+        <dialog class="life-area-modal" aria-label="生活圈照片瀏覽器">
+          <button type="button" class="life-area-modal-close" aria-label="關閉照片">×</button>
+          <button type="button" class="life-area-modal-previous" aria-label="上一張照片">‹</button>
+          <figure>
+            <img class="life-area-modal-image" alt="" />
+            <figcaption class="life-area-modal-caption"></figcaption>
+          </figure>
+          <button type="button" class="life-area-modal-next" aria-label="下一張照片">›</button>
+          <button type="button" class="life-area-modal-toggle" aria-pressed="false">暫停播放</button>
+        </dialog>
       </section>
 
       <section aria-labelledby="life-area-line-title">
@@ -260,5 +199,6 @@
       </section>
       <p><small>&copy; 2026 南科套房。版權所有。</small></p>
     </footer>
+    <script src="js/life-area.js"></script>
   </body>
 </html>

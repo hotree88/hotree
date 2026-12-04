@@ -16,6 +16,7 @@
 - `css/room.css`：房源詳細頁專屬版面。
 - `css/life-area.css`：南科生活圈頁專屬版面。
 - `css/about.css`：關於我們頁專屬版面。
+- `js/life-area.js`：生活圈照片區域篩選、模態視窗與自動播放。
 
 ## 房源詳細頁格式
 
